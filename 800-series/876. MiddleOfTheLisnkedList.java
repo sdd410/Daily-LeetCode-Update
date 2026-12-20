@@ -24,18 +24,23 @@ Input: [1,2,3,4,5,6] → Output: [4,5,6]
  */
 class Solution {
     public ListNode middleNode(ListNode head) {
-        ListNode fastJump = head;
-        if (head.next == null) {
+        if (head == null || head.next == null) {
             return head;
         }
-        boolean flag = false;
-        while (head.next != null && fastJump.next != null) {
-            head = head.next;
+        ListNode slow = head;
+        ListNode fastJump = head;
+        while (fastJump != null && fastJump.next != null) {
+            slow = slow.next;
             fastJump = fastJump.next.next;
-            if (fastJump == null) {
-                break;
-            }
         }
-        return head;
+        return slow;
     }
+}
+
+class ListNode {
+    int val;
+    ListNode next;
+    ListNode() {}
+    ListNode(int val) { this.val = val; }
+    ListNode(int val, ListNode next) { this.val = val; this.next = next; }
 }

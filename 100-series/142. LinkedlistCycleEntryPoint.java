@@ -10,7 +10,10 @@ pos (not given as input) indicates where tail connects; -1 means no cycle.
 
 Do not modify the list.*/
 
-public class Solution {
+import java.util.ArrayList;
+import java.util.List;
+
+class Solution {
     public ListNode detectCycle(ListNode head) {
         if (head == null || head.next == null) {
             return null;
@@ -37,13 +40,23 @@ public class Solution {
             return null;
         }
         List<ListNode> cycleList = new ArrayList<>();
-        while (head.next != null) {
-            cycleList.add(head);
-            head = head.next;
-            if (cycleList.contains(head)) {
-                return head;
+        ListNode curr = head;
+        while (curr.next != null) {
+            cycleList.add(curr);
+            curr = curr.next;
+            if (cycleList.contains(curr)) {
+                return curr;
             }
         }
         return null;
+    }
+}
+
+class ListNode {
+    int val;
+    ListNode next;
+    ListNode(int x) {
+        val = x;
+        next = null;
     }
 }

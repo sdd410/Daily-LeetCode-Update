@@ -37,33 +37,25 @@ import java.util.*;
 public class OptimizingResourceUtilization {
 
     public int minResources(int[] start, int[] end) {
-        // TODO: your solution here
         int n = start.length;
-        int[][] tasks = new int[n][];
+        int[] starts = start.clone();
+        int[] ends = end.clone();
+        Arrays.sort(starts);
+        Arrays.sort(ends);
 
-        for (int i = 0; i < n; i ++) {
-            tasks[i] = new int[]{start[i], end[i]};
-        }
-
-        Arrays.sort(tasks, Comparator.comparingInt(a -> a[0]));
-
-        List<Integer> resourceEnd = new ArrayList<>();
-
-        for (int[] task : tasks) {
-            boolean assigned = false;
-            for (int j = 0; j < resourceEnd.size(); j++) {
-                if (resourceEnd.get(j) < task[0]) {
-                    assigned = true;
-                    resourceEnd.set(j, task[1]);
-                    break;
-                }
-            }
-            if (!assigned) {
-                resourceEnd.add(task[1]);
+        int i = 0, j = 0;
+        int active = 0, maxResources = 0;
+        while (i < n) {
+            if (starts[i] <= ends[j]) {
+                active++;
+                maxResources = Math.max(maxResources, active);
+                i++;
+            } else {
+                active--;
+                j++;
             }
         }
-
-        return resourceEnd.size();
+        return maxResources;
     }
 
     // ---------------- test harness (no need to edit) ----------------

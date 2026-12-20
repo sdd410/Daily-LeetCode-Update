@@ -1,5 +1,12 @@
+import java.util.HashMap;
+import java.util.Map;
+import java.util.PriorityQueue;
+
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
+        if (nums == null || nums.length == 0 || k <= 0) {
+            return new int[0];
+        }
 
         Map<Integer, Integer> elementCount = new HashMap<>();
         for (int i = 0; i < nums.length; i++) {
@@ -15,8 +22,9 @@ class Solution {
             }
         }
 
-        int[] result = new int[k];
-        for (int i = 0; i < k; i++) {
+        int resultSize = Math.min(k, priorityOrder.size());
+        int[] result = new int[resultSize];
+        for (int i = 0; i < resultSize; i++) {
             result[i] = priorityOrder.poll();
         }
         return result;

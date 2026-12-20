@@ -9,6 +9,9 @@ Input: nums = [2,5,6,0,0,1,2], target = 3 → Output: false*/
 
 class Solution {
     public boolean search(int[] nums, int target) {
+        if (nums == null || nums.length == 0) {
+            return false;
+        }
         int left = 0, right = nums.length - 1;
         while (left <= right) {
             int mid = left + (right - left) / 2;

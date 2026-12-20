@@ -79,7 +79,7 @@ class MyLinkedList {
     }
 
     public void addAtIndex(int index, int val) {
-        if (index > size) {
+        if (index < 0 || index > size) {
             return;
         }
 

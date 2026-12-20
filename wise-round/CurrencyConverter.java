@@ -43,7 +43,7 @@ public class CurrencyConverter {
 
     public CurrencyConverter(List<Rate> rates) {
         for (Rate r : rates) {
-            if (r.rate() <= 0) {
+            if (!Double.isFinite(r.rate()) || r.rate() <= 0) {
                 throw new IllegalArgumentException("Rate must be positive: " + r);
             }
             graph.computeIfAbsent(r.from(), k -> new HashMap<>()).put(r.to(), r.rate());

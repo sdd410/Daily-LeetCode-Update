@@ -21,20 +21,30 @@ false → otherwise
  *     }
  * }
  */
-public class Solution {
+class Solution {
     public boolean hasCycle(ListNode head) {
         if (head == null || head.next == null) {
             return false;
         }
+        ListNode slow = head;
         ListNode fastPointer = head;
         while (fastPointer.next != null
                 && fastPointer.next.next != null) {
-            head = head.next;
+            slow = slow.next;
             fastPointer = fastPointer.next.next;
-            if (head == fastPointer) {
+            if (slow == fastPointer) {
                 return true;
             }
         }
         return false;
+    }
+}
+
+class ListNode {
+    int val;
+    ListNode next;
+    ListNode(int x) {
+        val = x;
+        next = null;
     }
 }
