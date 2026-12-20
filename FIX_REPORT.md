@@ -53,3 +53,33 @@ All 20 Java files across the repository and the IntelliJ module configuration we
    - `CurrencyConverter`: rejected `NaN`, `+Infinity`, `-Infinity`, `0.0`, and `-1.5`; verified multi-hop cycle consistency (**6 / 6 passed**).
    - `OptimizingResourceUtilization`: verified non-mutation of input arrays, empty input (`0`), and identical single-point intervals (`3`) (**passed**).
 5. **Build output refresh**: `javac -d out/production/Daily-LeetCode-Update wise-round/*.java` exited 0.
+
+
+---
+
+## DS & Algorithm Package Restructuring
+
+### Summary
+Reorganized all 20 Java solutions from number/prep folders (`10-series/`, `100-series/`, `500-series/`, `700-series/`, `800-series/`, `amazon-prep/`, `wise-round/`) into proper Java packages under `src/` grouped by primary data structure / algorithm, with shared node classes in `src/common/`.
+
+### Decisions
+- **Source root (`src/`)**: Adopted standard Java/IntelliJ `src/` layout and updated `.idea/Daily-LeetCode-Update.iml` to point solely to `file://$MODULE_DIR$/../src`.
+- **Shared definitions (`common`)**: Extracted `common.ListNode` and `common.TreeNode` with `public` fields and constructors so linked list and tree packages no longer duplicate node definitions.
+- **Unique public classes**: Replaced duplicate default-package `class Solution` declarations with descriptive `public class` names matching each filename (e.g., `binarysearch.SearchRotatedSortedArrayII`, `graphs.EvaluateDivision`, `linkedlist.MiddleOfTheLinkedList` — fixing the prior `LisnkedList` filename typo).
+- **Package mapping**:
+  - `binarysearch`: LC 81, LC 153, LC 704
+  - `linkedlist`: LC 83, LC 141, LC 142, LC 707, LC 876
+  - `trees`: LC 102 (iterative & recursive), LC 104, LC 543
+  - `graphs`: LC 200, LC 695, LC 399, `CurrencyConverter`
+  - `heap`: LC 347
+  - `intervals`: LC 56, `OptimizingResourceUtilization`
+  - `hashing`: `OddOneOut`
+- **Documentation**: Updated `Run:` commands inside the 3 interview classes and documented the full package structure and build commands in `README.md`.
+
+### Verification
+1. **Unified compilation (`javac -Xlint:all`)**: **22 / 22** files under `src/` compiled together into `out/production/Daily-LeetCode-Update` with 0 errors and 0 warnings.
+2. **Standalone `main()` harnesses**:
+   - `graphs.CurrencyConverter`: **10 / 10 passed**
+   - `hashing.OddOneOut`: **10 / 10 passed**
+   - `intervals.OptimizingResourceUtilization`: **10 / 10 passed**, `Perf (n=200000): 46 ms OK`
+3. **Packaged DSA suite (`VerifyPackagedAll`)**: **17 / 17** classes passed with `-ea` assertions against `out/production/Daily-LeetCode-Update`.
